@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Intro Aidin</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1d33; }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1d3b5c 0%, #0b1d33 60%, #050d1a 100%);
+    font-family: "Inter", "DejaVu Sans", sans-serif; color: #fff;
+  }
+  .particle { position: absolute; border-radius: 50%; background: #d4af37; }
+  .abs { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; will-change: transform, opacity; }
+  .title { font-weight: 700; font-size: 96px; color: #fff; }
+  .big { font-weight: 900; font-size: 250px; color: #d4af37; letter-spacing: 6px; text-shadow: 0 10px 40px rgba(212,175,55,.35); }
+  .gold { font-weight: 900; font-size: 124px; color: #d4af37; }
+  .sub { font-weight: 600; font-size: 66px; color: #e8edf5; }
+  .cta { display: inline-block; padding: 30px 70px; border-radius: 80px; border: 5px solid #d4af37; font-weight: 800; font-size: 56px; color: #d4af37; letter-spacing: 3px; }
+  #avatarWrap { position: absolute; left: 0; top: 230px; width: 1080px; height: 820px; perspective: 1400px; }
+  #avatar { position: absolute; left: 270px; top: 0; width: 540px; height: 810px; transform-style: preserve-3d; }
+  #avatar svg { width: 540px; height: 810px; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+  #houseWrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1400px; pointer-events: none; }
+  #house { position: absolute; left: 540px; top: 690px; width: 0; height: 0; transform-style: preserve-3d; }
+  .face { position: absolute; backface-visibility: visible; }
+  .wall { }
+  .roof { clip-path: polygon(0 100%, 100% 100%, 50% 0); transform-origin: 50% 100%; }
+  #bar { position: absolute; left: 0; bottom: 0; height: 12px; background: #d4af37; width: 0; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="particles"></div>
+
+  <div id="avatarWrap">
+    <div id="avatar">
+      <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- суит-пиджак -->
+        <path d="M58 600 L66 392 Q72 332 128 318 L272 318 Q328 332 334 392 L342 600 Z" fill="#17263a"/>
+        <!-- лацканы -->
+        <path d="M140 318 L108 360 L178 548 L200 470 Z" fill="#101c2c"/>
+        <path d="M260 318 L292 360 L222 548 L200 470 Z" fill="#101c2c"/>
+        <!-- белая рубашка (V-вырез) -->
+        <path d="M160 316 L240 316 L200 478 Z" fill="#ffffff"/>
+        <path d="M160 316 L186 340 L166 356 Z" fill="#f1f1f1"/>
+        <path d="M240 316 L214 340 L234 356 Z" fill="#f1f1f1"/>
+        <!-- галстук -->
+        <path d="M188 338 L212 338 L222 372 L231 478 L200 512 L169 478 L178 372 Z" fill="#d4af37"/>
+        <path d="M188 338 L212 338 L217 356 L183 356 Z" fill="#b8912a"/>
+        <path d="M200 400 L200 500" stroke="#b8912a" stroke-width="3"/>
+        <!-- шея -->
+        <rect x="180" y="282" width="40" height="50" fill="#d9a07a"/>
+        <!-- уши -->
+        <ellipse cx="138" cy="228" rx="11" ry="18" fill="#d9a07a"/>
+        <ellipse cx="262" cy="228" rx="11" ry="18" fill="#d9a07a"/>
+        <!-- голова -->
+        <ellipse cx="200" cy="222" rx="64" ry="76" fill="#e3a980"/>
+        <!-- волосы -->
+        <path d="M134 214 Q132 124 200 122 Q270 124 266 214 Q256 158 214 156 Q176 162 160 176 Q146 186 134 214 Z" fill="#241a12"/>
+        <!-- глаза -->
+        <ellipse cx="178" cy="226" rx="7" ry="9" fill="#1d1410"/>
+        <ellipse cx="222" cy="226" rx="7" ry="9" fill="#1d1410"/>
+        <!-- брови -->
+        <path d="M166 204 Q178 198 190 204" stroke="#241a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M210 204 Q222 198 234 204" stroke="#241a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- улыбка -->
+        <path d="M176 262 Q200 286 224 262" stroke="#8a4a35" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="houseWrap"><div id="house"></div></div>
+
+  <div class="abs title" id="t1" style="top:1150px;">Привет!</div>
+  <div class="abs title" id="t2" style="top:1120px;">Меня зовут</div>
+  <div class="abs big" id="name" style="top:1200px;">АЙДИН</div>
+  <div class="abs title" id="t3" style="top:1090px;">Я работаю</div>
+  <div class="abs gold" id="t4" style="top:1210px;">РИЭЛТОРОМ</div>
+  <div class="abs sub" id="t5" style="top:1480px;">Помогу найти дом мечты</div>
+  <div class="abs" id="t6" style="top:1640px;"><span class="cta">ПОДПИШИСЬ</span></div>
+
+  <div id="bar"></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const W = 1080, H = 1920, DUR = 12.0;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeInCubic = x => x * x * x;
+const easeOutBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+// частицы (детерминированные)
+const pwrap = document.getElementById('particles');
+const parts = [];
+for (let i = 0; i < 48; i++) {
+  const d = document.createElement('div');
+  d.className = 'particle';
+  const size = 6 + (i * 37 % 14);
+  d.style.width = d.style.height = size + 'px';
+  d.style.left = ((i * 137.5) % W) + 'px';
+  pwrap.appendChild(d);
+  parts.push({ el: d, speed: 40 + (i * 13 % 60), phase: i * 97 % H, size });
+}
+
+// домик из CSS 3D-граней
+(function buildHouse() {
+  const house = document.getElementById('house');
+  const S = 300;          // ширина стены
+  const WH = 280;         // высота стены
+  const RH = 190;         // высота крыши
+  const walls = [
+    { ry: 0,   color: '#f6efe0' },
+    { ry: 90,  color: '#e4d9c2' },
+    { ry: 180, color: '#d8ccb3' },
+    { ry: -90, color: '#e4d9c2' },
+  ];
+  walls.forEach((w, i) => {
+    const f = document.createElement('div');
+    f.className = 'face wall';
+    f.style.width = S + 'px'; f.style.height = WH + 'px';
+    f.style.left = (-S / 2) + 'px'; f.style.top = (-WH / 2) + 'px';
+    f.style.background = w.color;
+    f.style.transform = `rotateY(${w.ry}deg) translateZ(${S / 2}px)`;
+    if (i === 0) {
+      // дверь и окна на лицевой стене
+      f.innerHTML = `
+        <div style="position:absolute;left:112px;top:120px;width:76px;height:160px;background:#1c2b3d;border-radius:38px 38px 0 0"></div>
+        <div style="position:absolute;left:30px;top:70px;width:62px;height:62px;background:#7fb3d9;border:6px solid #ffffff"></div>
+        <div style="position:absolute;left:208px;top:70px;width:62px;height:62px;background:#7fb3d9;border:6px solid #ffffff"></div>`;
+    }
+    house.appendChild(f);
+  });
+  // крыша: 4 треугольные грани
+  const L = Math.sqrt((S / 2) ** 2 + RH ** 2);
+  const beta = Math.atan2(S / 2, RH) * 180 / Math.PI;
+  const roofColors = ['#d4af37', '#b8912a', '#c9a02c', '#a88322'];
+  [0, 90, 180, -90].forEach((ry, i) => {
+    const f = document.createElement('div');
+    f.className = 'face roof';
+    f.style.width = S + 'px'; f.style.height = L + 'px';
+    f.style.left = (-S / 2) + 'px'; f.style.top = (-L) + 'px';
+    f.style.background = roofColors[i];
+    f.style.transform = `rotateY(${ry}deg) translate3d(0, ${-WH / 2}px, ${S / 2}px) rotateX(${beta}deg)`;
+    house.appendChild(f);
+  });
+})();
+
+function setAnim(id, t, a, b, opts = {}) {
+  const el = document.getElementById(id);
+  const fi = opts.fade ?? 0.4, fo = opts.fadeOut ?? 0.3;
+  let p = clamp((t - a) / fi);
+  let o = p;
+  let y = (1 - easeOutCubic(p)) * (opts.rise ?? 60);
+  let s = opts.pop ? 0.6 + 0.4 * easeOutBack(clamp((t - a) / 0.5)) : 1;
+  if (t > b - fo) o *= clamp((b - t) / fo);
+  if (t < a || t > b) o = 0;
+  el.style.opacity = o;
+  el.style.transform = `translateY(${y}px) scale(${s})`;
+}
+
+function render(t) {
+  // фон-частицы
+  parts.forEach(p => {
+    const y = H - ((t * p.speed + p.phase) % (H + 100)) + 50;
+    p.el.style.top = y + 'px';
+    p.el.style.opacity = 0.25 + 0.2 * Math.sin(t * 2 + p.phase);
+  });
+
+  // аватар: вход слева, покачивание, уход влево
+  const av = document.getElementById('avatar');
+  const enter = easeOutCubic(clamp(t / 0.9));
+  let x = (1 - enter) * -760;
+  const exit = clamp((t - 4.5) / 0.5);
+  x += easeInCubic(exit) * -820;
+  const rotY = (1 - enter) * 65 + Math.sin(t * 1.6) * 9 * enter;
+  const rotX = Math.sin(t * 2.1) * 3;
+  const y = Math.sin(t * 3) * 14;
+  av.style.opacity = 1 - exit;
+  av.style.transform = `translate3d(${x}px, ${y}px, 0) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+
+  // домик: вращается и поднимается
+  const hs = easeOutBack(clamp((t - 4.8) / 0.9));
+  const hOp = clamp((t - 4.8) / 0.4) * (t > 10.9 ? clamp((11.4 - t) / 0.5) : 1);
+  const house = document.getElementById('house');
+  house.style.opacity = hOp;
+  house.style.transform = `rotateX(-14deg) rotateY(${t * 110}deg) scale(${Math.max(0, hs)})`;
+
+  // тексты
+  setAnim('t1', t, 0.9, 2.6, { pop: true });
+  setAnim('t2', t, 2.7, 4.7, { rise: 40 });
+  setAnim('name', t, 3.2, 4.7, { pop: true, rise: 0 });
+  setAnim('t3', t, 5.4, 8.8, { rise: 40 });
+  setAnim('t4', t, 5.7, 8.8, { pop: true, rise: 0 });
+  setAnim('t5', t, 8.9, 11.4, { rise: 30 });
+  setAnim('t6', t, 9.6, 11.4, { rise: 40 });
+
+  // прогресс-бар
+  document.getElementById('bar').style.width = (t / DUR * W) + 'px';
+
+  // затемнение в конце
+  document.getElementById('fade').style.opacity = clamp((t - 11.4) / 0.6);
+}
+window.render = render;
+render(0);
+</script>
+</body>
+</html>

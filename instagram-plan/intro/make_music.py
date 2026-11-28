@@ -7,7 +7,7 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 12.0
+DUR = float(__import__("os").environ.get("DUR", "12"))
 BPM = 80
 BEAT = 60 / BPM
 BAR = 4 * BEAT

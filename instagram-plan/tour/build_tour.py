@@ -13,6 +13,9 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 # (текст, начало_с, конец_с, позиция, размер)
+# Затираем логотип CapCut в левом верхнем углу (720x1280): x, y, ширина, высота.
+DELOGO = "delogo=x=30:y=30:w=210:h=60"
+
 TEXTS = [
     ("Заглядываем внутрь", 0.0, 3.5, "top", 52),
     ("Айдин · Риэлтор", 0.0, 71.4, "bottomleft", 34),
@@ -45,7 +48,7 @@ def main():
     # Все три части: 720x1280, 30 fps, поэтому склейка без масштабирования.
     fc = (
         "[0:v][1:v][2:v]concat=n=3:v=1:a=0[v];"
-        f"[v]{vf_text}[vout]"
+        f"[v]{DELOGO},{vf_text}[vout]"
     )
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
